@@ -23,7 +23,7 @@ function prikaziTreninge (niz)
     brojac.textContent=`Prikazano ${niz.length} treninga od ${treninzi.length}`;
 }
 prikaziTreninge(treninzi)
-
+//FILTRACIJA PO KATEGORIJI
 const dugmad= document.querySelectorAll("#filter button")
 
 //console.log(dugmad)
@@ -45,4 +45,15 @@ dugmad.forEach((dugme) => {
     }
 
   })
+})
+//PRETRAGA PONAZIVU TRENINGA
+
+const pretraga= document.querySelector("#pretraga")
+pretraga.addEventListener("input",()=> {
+  const tekst= pretraga.value.toLowerCase();
+  const pronadjeni=treninzi.filter((t)=>t.naziv.toLowerCase().includes(tekst) || 
+  t.trener.toLowerCase().includes(tekst)
+
+)
+  prikaziTreninge(pronadjeni)
 })
