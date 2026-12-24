@@ -1,4 +1,5 @@
 const lista= document.querySelector("#lista-treninga")
+const brojac=document.querySelector("#brojac")
 
 function prikaziTreninge (niz)
 {
@@ -19,6 +20,29 @@ function prikaziTreninge (niz)
           <a href="rezervacija.html" class="dugme">Rezerviši</a>
         </article>`
     });
+    brojac.textContent=`Prikazano ${niz.length} treninga od ${treninzi.length}`;
 }
-
 prikaziTreninge(treninzi)
+
+const dugmad= document.querySelectorAll("#filter button")
+
+//console.log(dugmad)
+
+dugmad.forEach((dugme) => {
+  dugme.addEventListener("click", ()=> { 
+    //console.log("Kliknuto", dugme.textContent);
+    dugmad.forEach((d)=> d.classList.remove("aktivan"));
+    dugme.classList.add("aktivan");
+
+    const kategorija = dugme.dataset.kategorija;
+   // console.log(kategorija);
+   if(kategorija==="sve")
+    {prikaziTreninge(treninzi);}
+   else
+    { const izabrani= treninzi.filter
+      ((t)=>t.kategorija === kategorija)
+      prikaziTreninge(izabrani)
+    }
+
+  })
+})
